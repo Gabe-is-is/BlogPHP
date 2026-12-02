@@ -1,4 +1,7 @@
 <?php
+
+use src\Helpers\AssetsHelper;
+
 $currentScript = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
 $isInsideVisitorPages = (strpos($currentScript, '/Pages/Visitor') !== false);
 $isDirectLayout = (basename($currentScript) === 'header.php' || basename($currentScript) === 'footer.php');
@@ -21,7 +24,7 @@ if (!isset($imgPath)) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= $cssPath ?>footer.css">
+<link rel="stylesheet" href="<?= AssetsHelper::loadAsset('footer.css') ?>">
 
 <footer>
     <div class="footer-container">
@@ -88,5 +91,4 @@ if (!isset($imgPath)) {
 </footer>
 </main>
 </body>
-
 </html>

@@ -1,4 +1,6 @@
 <?php
+
+use src\Helpers\AssetsHelper;
 $currentScript = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
 $isInsideVisitorPages = (strpos($currentScript, '/Pages/Visitor') !== false);
 $isDirectLayout = (basename($currentScript) === 'header.php' || basename($currentScript) === 'footer.php');
@@ -30,9 +32,9 @@ $pageTitle = $pageTitle ?? 'MetaBlog';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($pageTitle) ?></title>
-    <link rel="stylesheet" href="<?= $basePath ?>global.css">
-    <link rel="stylesheet" href="<?= $cssPath ?>header.css">
-    <link rel="stylesheet" href="<?= $cssPath ?>footer.css">
+    <link rel="stylesheet" href="<?= AssetsHelper::loadAsset('global.css') ?>">
+    <link rel="stylesheet" href="<?= AssetsHelper::loadAsset('header.css') ?>">
+    <link rel="stylesheet" href="<?= AssetsHelper::loadAsset('footer.css') ?>">
     <?php if (!empty($extraCss)): ?>
         <?php foreach ((array)$extraCss as $cssFile): ?>
             <link rel="stylesheet" href="<?= AssetsHelper::loadAsset($cssFile)?>">
