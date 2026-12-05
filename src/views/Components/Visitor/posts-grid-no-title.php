@@ -1,5 +1,7 @@
 <?php
 
+use src\Helpers\AssetsHelper;
+
 const DATES = 'August 20, 2022';
 const TEXT = 'The Impact of Technology on the Workplace: How Technology is Changing';
 
@@ -28,7 +30,7 @@ $postsButtonHref = $postsButtonHref ?? '#';
 
 if (empty($postsGridCssLoaded)) {
     $postsGridCssLoaded = true;
-    echo '<link rel="stylesheet" href="' . ($basePath ?? '../../') . 'Components/Visitor/posts-grid.css">' . "\n";
+    echo '<link rel="stylesheet" href="' . AssetsHelper::loadAsset('posts-grid.css') . '">' . "\n";
 }
 ?>
 

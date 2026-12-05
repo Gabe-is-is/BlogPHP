@@ -1,9 +1,12 @@
 {
     "name": "gabie/blog-php",
-    "require": {},
     "autoload": {
         "psr-4": {
-            "src\\Helpers\\": "src/helpers/"
-        }
-    }
+            "src\\": "src/"
+        },
+        "files": [
+            "src/views/Routes/web.php"
+        ]
+    },
+    "require": {}
 }
