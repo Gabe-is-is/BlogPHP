@@ -2,8 +2,13 @@
 
 namespace src\Models;
 
-class User {
-    public function create() {
+use src\Domain\Dtos\User\UserCreateDto;
+
+
+class User
+{
+    public function create(UserCreateDto $create)
+    {
         
     }
 }
