@@ -12,7 +12,7 @@ require_once __DIR__ . '/../../Layouts/Visitor/header.php';
             <p class="auth-subtitle">Acesse sua conta para escrever, editar e gerenciar seus artigos.</p>
         </div>
 
-        <form class="auth-form" action="/dashboard" method="POST" novalidate data-auth-form>
+        <form class="auth-form" action="/login" method="POST" novalidate data-auth-form>
             <div class="auth-field">
                 <label class="auth-label" for="login-email">E-mail</label>
                 <input

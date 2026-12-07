@@ -2,6 +2,10 @@
 
 namespace src\Domain\Validate;
 
+use src\Domain\Exceptions\UnprocessableContentException;
+
+use function count;
+
 class Validate
 {
     private array $post;
@@ -31,5 +35,12 @@ class Validate
     public function setError(string $error)
     {
         $this->errors[] = $error;
+    }
+
+    public function sendErrorsIfExist()
+    {
+        if (count($this->errors) > 0) {
+            throw new UnprocessableContentException($this->errors);
+        }
     }
 }

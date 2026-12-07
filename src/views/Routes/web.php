@@ -23,6 +23,7 @@ function web()
         'POST' => [
             '/dashboard' => $dashboard,
             '/register' => $helper->resolveRoute('Admin.register'),
+            '/login' => $helper->resolveRoute('Admin.login'),
         ],
     ];
 

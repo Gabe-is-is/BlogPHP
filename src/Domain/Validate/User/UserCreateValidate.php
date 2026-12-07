@@ -2,7 +2,6 @@
 
 namespace src\Domain\Validate\User;
 
-use src\Domain\Exceptions\UnprocessableContentException;
 use src\Domain\Validate\Validate;
 
 class UserCreateValidate extends Validate
@@ -69,12 +68,5 @@ class UserCreateValidate extends Validate
     private function validateTerms(bool $terms)
     {
         return $terms;
-    }
-
-    public function sendErrorsIfExist()
-    {
-        if (count($this->errors) > 0) {
-            throw new UnprocessableContentException($this->errors);
-        }
     }
 }
