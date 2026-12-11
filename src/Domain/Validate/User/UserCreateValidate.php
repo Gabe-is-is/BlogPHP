@@ -2,6 +2,7 @@
 
 namespace src\Domain\Validate\User;
 
+use src\Domain\Dtos\User\UserCreateDto;
 use src\Domain\Validate\Validate;
 
 class UserCreateValidate extends Validate
@@ -68,5 +69,18 @@ class UserCreateValidate extends Validate
     private function validateTerms(bool $terms)
     {
         return $terms;
+    }
+
+    public function toDto(): UserCreateDto
+    {
+        $validatedData = $this->validate();
+
+        return new UserCreateDto(
+            terms: $validatedData['terms'],
+            passwordConfirmation: $validatedData['password_confirmation'],
+            email: $validatedData['email'],
+            password: $validatedData['password'],
+            name: $validatedData['name']
+        );
     }
 }

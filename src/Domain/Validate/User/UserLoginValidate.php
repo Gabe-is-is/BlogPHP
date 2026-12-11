@@ -2,6 +2,7 @@
 
 namespace src\Domain\Validate\User;
 
+use src\Domain\Dtos\User\UserLoginDto;
 use src\Domain\Validate\Validate;
 
 class UserLoginValidate extends Validate
@@ -31,5 +32,15 @@ class UserLoginValidate extends Validate
         if (empty((string) $password)) {
             $this->setError('O campo de senha é obrigatório.');
         }
+    }
+
+        public function toDto(): UserLoginDto
+    {
+        $validatedData = $this->validate();
+
+        return new UserLoginDto(
+            email: $validatedData['email'],
+            password: $validatedData['password'],
+        );
     }
 }

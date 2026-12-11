@@ -55,15 +55,15 @@ $pageTitle = $pageTitle ?? 'MetaBlog';
         <div>
             <header>
                 <div>
-                    <a href="<?= $pagesPath ?>home.php">
+                    <a href="/">
                         <img src="<?= $imgPath ?>Logo.svg" alt="MetaBlog Logo">
                     </a>
                 </div>
                 <nav>
-                    <a href="<?= $pagesPath ?>home.php">Home</a>
-                    <a href="<?= $pagesPath ?>blog.php">Blog</a>
-                    <a href="<?= $pagesPath ?>post.php">Single Post</a>
-                    <a href="<?= $pagesPath ?>author.php">Pages</a>
+                    <a href="/">Home</a>
+                    <a href="/about">Blog</a>
+                    <a href="/post">Single Post</a>
+                    <a href="/author">Pages</a>
                 </nav>
                 <div>
                     <input type="text" placeholder="Search">
