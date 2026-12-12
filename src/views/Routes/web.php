@@ -18,28 +18,6 @@ function web()
     $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
     $helper = new RouteHelper();
 
-    // $dashboardController = new DashboardController();
-    // $registerController = new RegisterController();
-    // $loginController = new LoginController();
-    // $homeController = new HomeController();
-    // $aboutController = new AboutController();
-
-    // $routes = [
-    // 'GET' => [
-    //     '/' => $homeController->index(),
-    //     '/about' => $aboutController->index(),
-    //     '/login' => $loginController->index(),
-    //     '/register' => $registerController->index(),
-    //     '/dashboard' => $dashboardController->index(),
-    //     '/500' => $helper->resolveRoute('errors.500')
-    // ],
-    // 'POST' => [
-    //     '/dashboard' => $helper->resolveRoute('Admin.dashboard'),
-    //     '/register' => $helper->resolveRoute('Admin.register'),
-    //     '/login' => $helper->resolveRoute('Admin.login'),
-    // ],
-    // ];
-
     Route::get('/', [HomeController::class, 'index']);
     Route::get('/about', [AboutController::class, 'index']);
     Route::get('/post', [PostController::class, 'index']);
