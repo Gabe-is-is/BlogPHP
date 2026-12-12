@@ -18,7 +18,7 @@ if ($isInsideVisitorPages) {
 } else {
     $basePath = '';
     $cssPath = 'Layouts/Visitor/';
-    $imgPath = '../../public/assets/images/';
+    $imgPath = '/public/assets/images/';
     $pagesPath = 'Pages/Visitor/';
 }
 
