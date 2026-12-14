@@ -1,6 +1,6 @@
 <?php
 
-namespace src\Http\Controllers\Auth;
+namespace src\Http\Controllers;
 
 use src\Helpers\RouteHelper;
 

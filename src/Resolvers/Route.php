@@ -65,4 +65,23 @@ class Route
             'POST' => self::$post,
         ]);
     }
+
+    public static function resolveAllRoutes(): void
+    {
+        $method = $_SERVER['REQUEST_METHOD'];
+        $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
+
+        $routes = self::allRoutes();
+
+        if (!isset($routes[$method][$uri])) {
+            http_response_code(404);
+            $errorCode = 404;
+            $errorTitle = 'Página não encontrada';
+            $errorMessage = 'A página que você está procurando pode ter sido removida, renomeada ou está temporariamente indisponível.';
+            require_once __DIR__ . '/../Pages/errors/error.php';
+            exit;
+        }
+
+        $routes[$method][$uri]();
+    }
 }

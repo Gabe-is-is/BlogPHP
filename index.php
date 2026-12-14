@@ -2,6 +2,6 @@
 
 require_once __DIR__ . '/vendor/autoload.php';
 
-use src\Bootstrap\App;
+use src\App\Application;
 
-(new App())->execute();
+(new Application())->execute();

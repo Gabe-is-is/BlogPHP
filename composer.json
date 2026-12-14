@@ -2,10 +2,10 @@
     "name": "gabie/blog-php",
     "autoload": {
         "psr-4": {
-            "src\\": "src/"
+            "src\\": "src/",
+            "src\\App\\": "src/app/"
         },
         "files": [
-            "src/views/Routes/web.php"
         ]
     },
     "require": {}

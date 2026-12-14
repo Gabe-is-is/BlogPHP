@@ -1,14 +1,14 @@
 <?php
 
-namespace src\Http\Controllers\Auth;
+namespace src\Http\Controllers;
 
 use src\Helpers\RouteHelper;
 
-class HomeController
+class AboutController
 {
     public function index()
     {
         $helperRoute = new RouteHelper();
-        return $helperRoute->resolveRoute('Visitor.home');
+        return $helperRoute->resolveRoute('Visitor.blog');
     }
 }

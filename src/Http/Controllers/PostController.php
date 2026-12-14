@@ -1,14 +1,14 @@
 <?php
 
-namespace src\Http\Controllers\Auth;
+namespace src\Http\Controllers;
 
 use src\Helpers\RouteHelper;
 
-class AboutController
+class PostController
 {
     public function index()
     {
         $helperRoute = new RouteHelper();
-        return $helperRoute->resolveRoute('Visitor.blog');
+        return $helperRoute->resolveRoute('Visitor.post');
     }
 }
